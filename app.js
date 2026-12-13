@@ -3,9 +3,9 @@ import {
   analyzeTarget,
   createGenesisChain,
   mineBlock,
-  sha256Hex,
   validateChain,
 } from './blockchain.js';
+import { DEFAULT_HOLYC_SAMPLE } from './holyc.js';
 
 const STORAGE_KEY = 'whales_corparation_kwangmyong_chain_v1';
 
@@ -20,6 +20,7 @@ const els = {
   chainHealthBadge: document.getElementById('chainHealthBadge'),
   scanForm: document.getElementById('scanForm'),
   targetInput: document.getElementById('targetInput'),
+  holycInput: document.getElementById('holycInput'),
   localFileInput: document.getElementById('localFileInput'),
   runScanBtn: document.getElementById('runScanBtn'),
   presetsContainer: document.getElementById('presetsContainer'),
@@ -37,6 +38,8 @@ const els = {
   processesBody: document.getElementById('processesBody'),
   networkBody: document.getElementById('networkBody'),
   mitreList: document.getElementById('mitreList'),
+  holycMeta: document.getElementById('holycMeta'),
+  holycOutputPre: document.getElementById('holycOutputPre'),
   rawJsonPre: document.getElementById('rawJsonPre'),
   copyReportBtn: document.getElementById('copyReportBtn'),
   exportChainBtn: document.getElementById('exportChainBtn'),
@@ -105,7 +108,12 @@ function renderPresets() {
     btn.addEventListener('click', () => {
       attachedFileMeta = null;
       setMode(preset.type);
-      els.targetInput.value = preset.target;
+      if (preset.type === 'holyc') {
+        els.holycInput.value = preset.target;
+        els.targetInput.value = preset.label;
+      } else {
+        els.targetInput.value = preset.target;
+      }
       els.scanForm.requestSubmit();
     });
     els.presetsContainer.appendChild(btn);
@@ -117,6 +125,12 @@ function setMode(mode) {
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
+  const isHolyC = mode === 'holyc';
+  els.holycInput.classList.toggle('hidden', !isHolyC);
+  els.targetInput.classList.toggle('hidden', isHolyC);
+  if (isHolyC && !els.holycInput.value.trim()) {
+    els.holycInput.value = DEFAULT_HOLYC_SAMPLE;
+  }
 }
 
 function renderScanTelemetry(scan) {
@@ -191,6 +205,17 @@ function renderScanTelemetry(scan) {
 
     item.append(left, badge);
     els.mitreList.appendChild(item);
+  }
+
+  if (scan.holyc) {
+    const syms = scan.holyc.symbols || {};
+    els.holycMeta.textContent = `HolyC Status: ${scan.holyc.ok ? 'COMPILED & EXECUTED (RING-0)' : 'COMPILER FAULT'} | Types: ${(syms.types || []).join(', ') || 'none'} | Functions: ${(syms.functions || []).join(', ') || 'top-level'}`;
+    els.holycOutputPre.textContent = scan.holyc.ok
+      ? (scan.holyc.output || []).join('\n') || '(No Print() output)'
+      : `ERROR: ${scan.holyc.error}\n\n${(scan.holyc.output || []).join('\n')}`;
+  } else {
+    els.holycMeta.textContent = 'Target is not a HolyC (.HC) payload. Switch to "HolyC (.HC)" mode or click temple_consensus.HC.';
+    els.holycOutputPre.textContent = DEFAULT_HOLYC_SAMPLE;
   }
 
   els.rawJsonPre.textContent = JSON.stringify(scan, null, 2);
@@ -336,14 +361,27 @@ async function runSandboxAndMine(target, mode, fileMeta) {
     appendLog(`[INIT] Whales Corparation Red Star OS 4.0 VM snapshot restored.`);
     await sleep(160);
 
-    appendLog(`[ANY.RUN] Submitting ${mode.toUpperCase()} target: ${target}`);
-    setProgress(35, 'HOOKING RING-0');
+    appendLog(`[ANY.RUN] Submitting ${mode.toUpperCase()} target: ${mode === 'holyc' ? (fileMeta?.name || 'inline_contract.HC') : target}`);
+    setProgress(35, mode === 'holyc' ? 'COMPILING HOLYC' : 'HOOKING RING-0');
     await sleep(180);
 
-    appendLog(`[NET ] Routing through AS131279 Pyongyang Deep Packet Inspector...`);
+    appendLog(
+      mode === 'holyc'
+        ? `[HOLYC] Booting TempleOS x Red Star Ring-0 JIT Compiler...`
+        : `[NET ] Routing through AS131279 Pyongyang Deep Packet Inspector...`
+    );
     const scan = await analyzeTarget(target, mode, fileMeta);
     setProgress(68, 'ANALYZING IOCs');
     await sleep(180);
+
+    if (scan.holyc) {
+      for (const outLine of scan.holyc.output || []) {
+        appendLog(`[HC-OUT] ${outLine}`);
+      }
+      if (!scan.holyc.ok && scan.holyc.error) {
+        appendLog(`[HC-ERR] ${scan.holyc.error}`, 'danger');
+      }
+    }
 
     const logTone = scan.verdictTone === 'danger' ? 'danger' : scan.verdictTone === 'warn' ? 'warn' : '';
     appendLog(`[VERDICT] ${scan.verdict} (Threat Score: ${scan.threatScore}/100)`, logTone);
@@ -406,17 +444,38 @@ els.localFileInput.addEventListener('change', async (e) => {
   const sha = Array.from(new Uint8Array(hashBuf))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');
+  const isHcFile = /\.hc(\.z)?$/i.test(file.name);
+  let source = null;
+  if (isHcFile) {
+    source = new TextDecoder().decode(buf);
+  }
   attachedFileMeta = {
     name: file.name,
     size: `${Math.max(1, Math.round(file.size / 1024))} KB`,
     sha256: sha,
+    isHolyC: isHcFile,
+    source,
   };
-  setMode('file');
-  els.targetInput.value = file.name;
+  if (isHcFile) {
+    setMode('holyc');
+    els.holycInput.value = source;
+    els.targetInput.value = file.name;
+  } else {
+    setMode('file');
+    els.targetInput.value = file.name;
+  }
 });
 
 els.scanForm.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (currentMode === 'holyc') {
+    const code = els.holycInput.value.trim();
+    if (!code) return;
+    const fileMeta = attachedFileMeta?.isHolyC ? attachedFileMeta : null;
+    await runSandboxAndMine(code, 'holyc', fileMeta);
+    attachedFileMeta = null;
+    return;
+  }
   const target = els.targetInput.value.trim();
   if (!target) return;
   const fileMeta = attachedFileMeta && attachedFileMeta.name === target ? attachedFileMeta : null;

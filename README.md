@@ -40,6 +40,8 @@ Our **Blockchain-the-best-blochain-ever** is different: it runs **KWANGMYONG.RUN
    - Click **Tamper Verdict** on any mined block to try rewriting history. The ledger immediately catches the broken SHA-256 chain (`CHAIN COMPROMISED: TAMPERING DETECTED`) until you re-mine it.
 4. **📜 Official Whales Corparation Certificate & JSON Export**
    - Copy a signed sandbox certificate for your manager or download the whole ledger as JSON.
+5. **⛪ TempleOS HolyC (`.HC`) Ring-0 Compatibility**
+   - Write or upload real **HolyC** contracts (`U0`, `I64`, `U8 *`, `#exe { ... }`, `Print(...)`) right inside the **HolyC (.HC)** sandbox tab, or run `node holyc.mjs temple_consensus.HC` from CLI.
 
 ---
 
@@ -90,10 +92,11 @@ npx serve .
 
 Then open `http://localhost:8080` and start detonating URLs on the **Best Blochain Ever**!
 
-### Run Automated Blockchain Tests
+### Run Automated Blockchain Tests & HolyC Contract
 
 ```bash
 node test_blockchain.mjs
+node holyc.mjs temple_consensus.HC
 ```
 
 ---

@@ -72,6 +72,7 @@
             <button class="mode-btn active" data-mode="url" type="button">URL / Internet Check</button>
             <button class="mode-btn" data-mode="file" type="button">File / Payload</button>
             <button class="mode-btn" data-mode="ip" type="button">IP / Hash IOC</button>
+            <button class="mode-btn" data-mode="holyc" type="button">HolyC (.HC)</button>
           </div>
         </div>
 
@@ -83,6 +84,13 @@
             placeholder="Enter URL, IP, hash, or filename (e.g. https://netflix.com or lazarus_payroll_2026.exe)..."
             autocomplete="off"
           />
+          <textarea
+            id="holycInput"
+            class="holyc-editor hidden"
+            rows="7"
+            spellcheck="false"
+            placeholder="Write TempleOS HolyC (.HC) code here: U0 Main() { Print(&quot;Hello Pyongyang\n&quot;); }"
+          ></textarea>
           <label class="file-upload-btn" title="Hash local file in browser (never uploaded)">
             <input id="localFileInput" type="file" hidden />
             <span>Attach Local File</span>
@@ -160,6 +168,7 @@
               <button class="tab-btn active" data-tab="processes" type="button">Process Tree</button>
               <button class="tab-btn" data-tab="network" type="button">Network &amp; DNS</button>
               <button class="tab-btn" data-tab="mitre" type="button">MITRE / Juche Rules</button>
+              <button class="tab-btn" data-tab="holyc" type="button">HolyC Output</button>
               <button class="tab-btn" data-tab="raw" type="button">IOC JSON</button>
             </div>
             <button id="copyReportBtn" class="btn-ghost" type="button">Copy Certificate</button>
@@ -196,6 +205,11 @@
 
           <div id="tab-mitre" class="tab-content">
             <div id="mitreList" class="mitre-list"></div>
+          </div>
+
+          <div id="tab-holyc" class="tab-content">
+            <div id="holycMeta" class="holyc-meta muted"></div>
+            <pre id="holycOutputPre" class="json-pre"></pre>
           </div>
 
           <div id="tab-raw" class="tab-content">

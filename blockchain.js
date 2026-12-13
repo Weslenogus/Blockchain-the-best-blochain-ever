@@ -1,6 +1,8 @@
 // Whales Corparation — "The Best Blochain Ever" Core Engine
 // Works in modern browsers (WebCrypto) and Node.js >= 20 (globalThis.crypto.subtle).
 
+import { DEFAULT_HOLYC_SAMPLE, isHolyCSource, runHolyC } from './holyc.js';
+
 export async function sha256Hex(input) {
   const data = new TextEncoder().encode(input);
   const hashBuffer = await globalThis.crypto.subtle.digest('SHA-256', data);
@@ -135,6 +137,13 @@ export const PRESET_SAMPLES = [
     target: 'capitalist_btc_miner.bat',
     tagline: 'Unauthorized Western Blockchain Daemon (Not Whales-Approved)',
   },
+  {
+    id: 'temple-holyc',
+    label: 'temple_consensus.HC',
+    type: 'holyc',
+    target: DEFAULT_HOLYC_SAMPLE,
+    tagline: 'TempleOS HolyC Ring-0 Smart Contract compiled inside Red Star Sandbox',
+  },
 ];
 
 export async function analyzeTarget(input, mode = 'url', fileMeta = null) {
@@ -142,6 +151,95 @@ export async function analyzeTarget(input, mode = 'url', fileMeta = null) {
   const lower = cleanTarget.toLowerCase();
   const seed = hashStringSyncSeed(`${mode}:${cleanTarget}`);
   const sampleSha256 = fileMeta?.sha256 || (await sha256Hex(`${mode}:${cleanTarget}:whales-corparation`));
+
+  const isHolyC =
+    mode === 'holyc' ||
+    Boolean(fileMeta?.isHolyC) ||
+    /\.hc(\.z)?$/i.test(cleanTarget) ||
+    isHolyCSource(cleanTarget);
+
+  if (isHolyC) {
+    const sourceCode = fileMeta?.source || (isHolyCSource(cleanTarget) ? cleanTarget : DEFAULT_HOLYC_SAMPLE);
+    const hcResult = runHolyC(sourceCode);
+    const displayTarget = fileMeta?.name || (cleanTarget.length > 48 ? 'inline_contract.HC' : cleanTarget);
+    const basePid = 1000 + (seed % 4000);
+
+    return {
+      target: displayTarget,
+      mode: 'holyc',
+      sha256: sampleSha256,
+      fileSize: fileMeta?.size ?? `${Math.max(1, Math.ceil(sourceCode.length / 1024))} KB`,
+      verdict: hcResult.ok ? 'HOLYC RING-0 DIVINE APPROVED' : 'HOLYC COMPILER HERESY',
+      verdictTone: hcResult.ok ? 'safe' : 'danger',
+      threatScore: hcResult.ok ? 0 : 88,
+      classification: hcResult.ok ? 'TempleOS x Red Star Ring-0 Contract' : 'HolyC Syntax / Compile Fault',
+      summary: hcResult.ok
+        ? `HolyC JIT compiled ${hcResult.symbols.functions.length} function(s) (${hcResult.symbols.types.join(', ') || 'U0'}) in Ring-0 and captured ${hcResult.output.length} output line(s).`
+        : `HolyC compiler rejected payload: ${hcResult.error}`,
+      holyc: {
+        ok: hcResult.ok,
+        output: hcResult.output,
+        symbols: hcResult.symbols,
+        error: hcResult.error,
+        source: sourceCode,
+      },
+      processes: [
+        {
+          pid: basePid,
+          ppid: 4,
+          name: 'holyc_jit.exe',
+          cmd: `holyc-jit --ring0 --temple-compat "${displayTarget}"`,
+          risk: 'low',
+        },
+        {
+          pid: basePid + 12,
+          ppid: basePid,
+          name: 'temple_ring0_bridge.dll',
+          cmd: `temple-bridge --types="${hcResult.symbols.types.join(',') || 'U0'}"`,
+          risk: hcResult.ok ? 'low' : 'high',
+        },
+        {
+          pid: basePid + 25,
+          ppid: basePid,
+          name: 'juche_notary.exe',
+          cmd: 'juche_notary.exe --mint-holyc-block --org="Whales Corparation"',
+          risk: 'low',
+        },
+      ],
+      network: [
+        {
+          proto: 'RING-0',
+          host: 'templeos.whales-corparation.kp',
+          ip: '175.45.176.64',
+          asn: 'AS131279 HolyC 64-Bit Kernel Net',
+          status: hcResult.ok ? 'EXECUTED' : 'FAULT',
+        },
+        {
+          proto: 'TCP/8333',
+          host: 'blochain-node-01.pyongyang.kp',
+          ip: '175.45.177.12',
+          asn: 'AS131279 Supreme Ledger Net',
+          status: 'MINED',
+        },
+      ],
+      mitre: [
+        {
+          id: 'KP-HC01',
+          tactic: 'Ring-0 Execution',
+          technique: 'TempleOS HolyC JIT Compilation',
+          severity: hcResult.ok ? 'info' : 'high',
+        },
+        {
+          id: 'KP-B001',
+          tactic: 'Blockchain Consensus',
+          technique: 'Immutable Proof-of-Loyalty Block Commit',
+          severity: 'info',
+        },
+      ],
+      os: 'Red Star OS 4.0 + TempleOS HolyC 64-Bit Kernel',
+      scannedAt: new Date().toISOString(),
+    };
+  }
 
   let verdict = 'JUCHE COMPLIANT (SAFE)';
   let verdictTone = 'safe';

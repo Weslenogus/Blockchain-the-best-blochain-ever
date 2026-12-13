@@ -95,9 +95,3 @@ Then open `http://localhost:8080` and start detonating URLs on the **Best Blocha
 ```bash
 node test_blockchain.mjs
 ```
-
----
-
-<div align="center">
-  <sub>Disclaimer: Satirical cybersecurity & blockchain project for fun. Not affiliated with any government or Steam Support.</sub>
-</div>

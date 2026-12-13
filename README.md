@@ -113,3 +113,12 @@ node test_blockchain.mjs
   <img src="./assets/engineer-watching.png" alt="Lead Engineer Watching the Crypto" width="460" />
   <p><em>Our Lead Engineer watching every single transaction on the chain at 3 AM. Lights off. Eyes locked. Do not try a double-spend.</em></p>
 </div>
+
+---
+
+## ✅ Validated by the Verification Team from France & Africa
+
+<div align="center">
+  <img src="./assets/verification-team.jpg" alt="Verification Team from France and Africa" width="480" />
+  <p><em>Official double thumbs-up audit passed. Both the France &amp; Africa Validator Nodes confirmed: 0 bugs, 100% drip, ready for mainnet.</em></p>
+</div>

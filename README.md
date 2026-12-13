@@ -5,7 +5,7 @@
 # 🐋 Blockchain-the-best-blochain-ever
 
 ### **WHALES CORPARATION™ // KWANGMYONG.RUN**
-*Hello friend! Welcome to #1 North Korean Decentralized ANY.RUN Internet Check & The Best Blochain Ever (100% legit, no scam, fast transaction, lasagna-powered).*
+*Pyongyang's #1 Decentralized ANY.RUN Internet Check & The Best Blochain Ever.*
 
 ![Whales Corparation](https://img.shields.io/badge/WHALES%20CORPARATION-SUPREME%20NODE-e11d48?style=for-the-badge)
 ![Consensus](https://img.shields.io/badge/Consensus-Proof--of--Loyalty-38bdf8?style=for-the-badge)
@@ -69,10 +69,10 @@ Our **Blockchain-the-best-blochain-ever** is different: it runs **KWANGMYONG.RUN
 
 | Team Member | Official Title at Whales Corparation | Primary Responsibility |
 | :--- | :--- | :--- |
-| **yyjgff** *(Left)* | Chief Cryptography & Packet Architect | Never blinks during code review. Wrote the entire SHA-256 loop from memory. |
-| **steam support** *(Middle)* | Head of Cybersecurity & ANY.RUN Operations | Definitely real Steam Support. Please send your `.exe` for "free inspection". |
-| **John Smith** *(Right)* | VP of Western Compliance & Totally Normal American | Works in totally real glass office building. Loves baseball, hotdogs, and Whales Corparation. |
-| **Baby Garfield** *(Top)* | Chief Consensus Officer | Eats Mondays, approves blocks, judges your browser history. |
+| **yyjgff** *(Left)* | Chief Cryptography & Packet Architect | Never blinks during code review. Wrote the SHA-256 loop from memory. |
+| **steam support** *(Middle)* | Head of Cybersecurity & ANY.RUN Ops | Keeps the Kwangmyong firewall running on 2 hours of sleep and pure optimism. |
+| **John Smith** *(Right)* | VP of Western Compliance | Works in a completely real glass office building. Big fan of baseball and Whales Corparation. |
+| **Baby Garfield** *(Top)* | Chief Consensus Officer | Approves every block. Do not ask him how. |
 
 ---
 
@@ -99,5 +99,5 @@ node test_blockchain.mjs
 ---
 
 <div align="center">
-  <sub>Disclaimer: 100% pure internet meme & cybersecurity/blockchain satire. Not affiliated with any government, Steam Support, or John Smith's hairstylist.</sub>
+  <sub>Disclaimer: Satirical cybersecurity & blockchain project for fun. Not affiliated with any government or Steam Support.</sub>
 </div>

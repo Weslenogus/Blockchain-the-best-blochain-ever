@@ -21,7 +21,7 @@
 Hello internet visitor! Yes, I am very normal developer from **Whales Corparation** (do NOT spell it Corporation, our keyboard missing `O` key after 2019 hackathon).  
 
 Other blockchains like Bitcoin and Ethereum? Very slow, very capitalist, zero Garfield.  
-Our **Blockchain-the-best-blochain-ever** is different: it runs **KWANGMYONG.RUN**, a real **ANY.RUN-style Internet & Malware Sandbox** connected directly to a **real SHA-256 Proof-of-Work blockchain**!
+Our **Blockchain-the-best-blochain-ever** is different: it runs **KWANGMYONG.RUN**, a real **Pro Communist system working on communist miner** connected directly to a **real SHA-256 Proof-of-Work blockchain**!
 
 > *"Please give 1 star on GitHub or our Chief Consensus Officer (the orange cat above) will stare at your packets until Monday."*
 

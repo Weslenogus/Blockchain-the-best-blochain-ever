@@ -95,3 +95,12 @@ Then open `http://localhost:8080` and start detonating URLs on the **Best Blocha
 ```bash
 node test_blockchain.mjs
 ```
+
+---
+
+## 🐕 National Brigade K9 Unit (Flash Crypto Detection)
+
+<div align="center">
+  <img src="./assets/k9-flash-crypto.jpg" alt="National Brigade K9 Dog Specialized in Sniffing Flash Crypto" width="420" />
+  <p><em>Officer Fluff — National Brigade K9 Dog specialized in sniffing fake USDT / flash crypto at 100 yards. He already knows what's in your wallet.</em></p>
+</div>

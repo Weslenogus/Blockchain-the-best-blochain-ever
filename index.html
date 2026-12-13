@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WHALES CORPARATION // KWANGMYONG.RUN — North Korean ANY.RUN &amp; Best Blochain Ever</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="whale-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38">
+            <defs>
+              <linearGradient id="whaleGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#e11d48" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="14" fill="#0b1220" stroke="#334155" stroke-width="2" />
+            <path
+              d="M12 36c0-10 9-16 21-16 8 0 14 4 17 10 2-3 5-5 8-5-1 5-3 9-6 11 1 5-3 10-12 10H23c-7 0-11-4-11-10z"
+              fill="url(#whaleGrad)"
+            />
+            <circle cx="24" cy="31" r="2.2" fill="#0b1220" />
+            <polygon points="34,11 36,16 41,16 37,19 38,24 34,21 30,24 31,19 27,16 32,16" fill="#facc15" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            WHALES CORPARATION <span class="pill-tag">KWANGMYONG.RUN</span>
+          </div>
+          <div class="brand-sub">
+            North Korean Decentralized ANY.RUN Internet Check &amp; "The Best Blochain Ever"
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-stats">
+        <div class="stat-chip">
+          <span class="dot dot-green"></span>
+          <span>AS131279 Pyongyang Node: <strong>ONLINE</strong></span>
+        </div>
+        <div class="stat-chip">
+          <span class="label">Consensus:</span>
+          <strong>Proof-of-Loyalty</strong>
+        </div>
+        <label class="stat-chip difficulty-select">
+          <span class="label">PoW Difficulty:</span>
+          <select id="difficultySelect">
+            <option value="2" selected>00 (Fast)</option>
+            <option value="3">000 (Supreme)</option>
+          </select>
+        </label>
+        <div id="chainHealthBadge" class="health-badge healthy">
+          CHAIN INTEGRITY: 100% JUCHE
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Submission / Internet Check Bar -->
+      <section class="panel submit-panel">
+        <div class="submit-header">
+          <div>
+            <h1>ANY.RUN Kwangmyong Internet &amp; File Check</h1>
+            <p class="muted">
+              Submit any URL, IP, hash, or local file. Red Star OS 4.0 detonates it in our sovereign sandbox and permanently mines the verdict into the Whales Corparation Blochain.
+            </p>
+          </div>
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-btn active" data-mode="url" type="button">URL / Internet Check</button>
+            <button class="mode-btn" data-mode="file" type="button">File / Payload</button>
+            <button class="mode-btn" data-mode="ip" type="button">IP / Hash IOC</button>
+          </div>
+        </div>
+
+        <form id="scanForm" class="scan-form">
+          <input
+            id="targetInput"
+            type="text"
+            value="https://whales-corparation.kp/portal"
+            placeholder="Enter URL, IP, hash, or filename (e.g. https://netflix.com or lazarus_payroll_2026.exe)..."
+            autocomplete="off"
+          />
+          <label class="file-upload-btn" title="Hash local file in browser (never uploaded)">
+            <input id="localFileInput" type="file" hidden />
+            <span>Attach Local File</span>
+          </label>
+          <button id="runScanBtn" class="btn-primary" type="submit">
+            Detonate &amp; Mine Block
+          </button>
+        </form>
+
+        <div class="presets-row">
+          <span class="presets-label">Quick Threat Samples:</span>
+          <div id="presetsContainer" class="presets-list"></div>
+        </div>
+      </section>
+
+      <!-- ANY.RUN Sandbox Workspace -->
+      <section class="sandbox-grid">
+        <!-- Left: Red Star OS VM Screen -->
+        <div class="panel vm-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="dot dot-red"></span>
+              <span>Red Star OS 4.0 — Interactive Sandbox VM</span>
+            </div>
+            <span id="vmClock" class="mono muted">00:00:00</span>
+          </div>
+
+          <div class="vm-screen">
+            <div class="vm-os-bar">
+              <span>★ Red Star OS 4.0 (Pyongyang Sandbox #01)</span>
+              <span id="vmStatusPill" class="vm-pill">IDLE</span>
+            </div>
+
+            <div class="vm-desktop">
+              <div class="vm-terminal" id="vmTerminal">
+                <div class="term-line">[BOOT] Whales Corparation Kernel 4.19-juche loaded.</div>
+                <div class="term-line">[NET ] Bound to Kwangmyong Intranet Gateway 175.45.176.67</div>
+                <div class="term-line">[WAIT] Ready for Internet Check or Payload Detonation...</div>
+              </div>
+
+              <div class="vm-progress-wrap">
+                <div class="vm-progress-bar">
+                  <div id="vmProgressFill" class="vm-progress-fill" style="width: 100%"></div>
+                </div>
+                <span id="vmProgressText" class="mono">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="verdictBanner" class="verdict-card safe">
+            <div class="verdict-top">
+              <div>
+                <div class="verdict-eyebrow">WHALES CORPARATION SANDBOX VERDICT</div>
+                <div id="verdictTitle" class="verdict-title">SUPREME NODE APPROVED</div>
+              </div>
+              <div class="score-ring">
+                <span id="threatScore">0</span>
+                <small>/100</small>
+              </div>
+            </div>
+            <p id="verdictSummary" class="verdict-summary">
+              Genesis Block loaded. Submit any target above to detonate inside the North Korean ANY.RUN sandbox.
+            </p>
+            <div class="verdict-meta mono">
+              <span><strong>Target:</strong> <span id="metaTarget">https://whales-corparation.kp/genesis</span></span>
+              <span><strong>SHA-256:</strong> <span id="metaSha">...</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Telemetry Tabs (ANY.RUN style) -->
+        <div class="panel telemetry-panel">
+          <div class="panel-header">
+            <div class="telemetry-tabs">
+              <button class="tab-btn active" data-tab="processes" type="button">Process Tree</button>
+              <button class="tab-btn" data-tab="network" type="button">Network &amp; DNS</button>
+              <button class="tab-btn" data-tab="mitre" type="button">MITRE / Juche Rules</button>
+              <button class="tab-btn" data-tab="raw" type="button">IOC JSON</button>
+            </div>
+            <button id="copyReportBtn" class="btn-ghost" type="button">Copy Certificate</button>
+          </div>
+
+          <div id="tab-processes" class="tab-content active">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>PID</th>
+                  <th>Process</th>
+                  <th>Command Line</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="processesBody"></tbody>
+            </table>
+          </div>
+
+          <div id="tab-network" class="tab-content">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Proto</th>
+                  <th>Host / Domain</th>
+                  <th>IP Address</th>
+                  <th>ASN</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="networkBody"></tbody>
+            </table>
+          </div>
+
+          <div id="tab-mitre" class="tab-content">
+            <div id="mitreList" class="mitre-list"></div>
+          </div>
+
+          <div id="tab-raw" class="tab-content">
+            <pre id="rawJsonPre" class="json-pre"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blockchain Ledger Section -->
+      <section class="panel chain-panel">
+        <div class="panel-header chain-header">
+          <div>
+            <h2>Whales Corparation Ledger — "Blockchain-the-best-blochain-ever"</h2>
+            <p class="muted">
+              Every ANY.RUN scan is mined with real SHA-256 Proof-of-Work. Try clicking <strong>Tamper</strong> on any block to test capitalist revisionism detection!
+            </p>
+          </div>
+          <div class="chain-actions">
+            <button id="exportChainBtn" class="btn-ghost" type="button">Export Ledger JSON</button>
+            <button id="resetChainBtn" class="btn-ghost danger-text" type="button">Reset Chain</button>
+          </div>
+        </div>
+
+        <div id="chainAlert" class="chain-alert hidden"></div>
+
+        <div id="blockchainContainer" class="blockchain-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>WHALES CORPARATION™ • Kwangmyong Sovereign Threat Intelligence &amp; Best Blochain Ever</span>
+      <span>100% Client-Side Satire • Real WebCrypto SHA-256 Proof-of-Work</span>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

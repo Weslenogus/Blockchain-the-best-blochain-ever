@@ -104,3 +104,12 @@ node test_blockchain.mjs
   <img src="./assets/k9-flash-crypto.jpg" alt="National Brigade K9 Dog Specialized in Sniffing Flash Crypto" width="420" />
   <p><em>Officer Fluff — National Brigade K9 Dog specialized in sniffing fake USDT / flash crypto at 100 yards. He already knows what's in your wallet.</em></p>
 </div>
+
+---
+
+## 👀 24/7 Crypto Mempool Surveillance
+
+<div align="center">
+  <img src="./assets/engineer-watching.png" alt="Lead Engineer Watching the Crypto" width="460" />
+  <p><em>Our Lead Engineer watching every single transaction on the chain at 3 AM. Lights off. Eyes locked. Do not try a double-spend.</em></p>
+</div>
